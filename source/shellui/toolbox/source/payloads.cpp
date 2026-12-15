@@ -106,7 +106,7 @@ void append_payloads(XMLDocument &doc, XMLElement *list, bool automatic,
     const std::string id = row_id(
         automatic ? kAutoPayloadPrefix : kPayloadPrefix, file.name, count);
     std::string second_title =
-        automatic       ? "تحميل هذه الحمولة كلما " NAME_SYM " starts"
+        automatic       ? "تحميل هذه الحمولة كلما " NAME_SYM " يبدأ"
         : file.autoload ? "يتم التحميل تلقائياً مع " NAME_SYM
                         : "تشغيل أو إيقاف هذه الحمولة";
     const std::string folder = parent_dir(file.path);
@@ -142,7 +142,7 @@ void append_payloads(XMLDocument &doc, XMLElement *list, bool automatic,
               : manager
                   ? "لم يتم العثور على حمولات في " + display_dir(PAYLOAD_MANAGER_DIR)
                   : "لم يتم العثور على حمولات في " + display_dir(PAYLOAD_DIR) +
-                        ", /data/payloads or payloads on a drive");
+                        " أو /data/payloads أو مجلد payloads في وحدة التخزين");
 }
 
 #ifdef __ORBIS__
