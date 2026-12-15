@@ -239,7 +239,7 @@ std::string package_upload_hint() {
   std::string address = console_ip_address();
 
   return "ارفع ملفاً أو أضف رابطاً من المتصفح عبر http://" +
-         (address.empty() ? std::string("this console") : address) + ":" +
+         (address.empty() ? std::string("هذا الجهاز") : address) + ":" +
          std::to_string(NEXHEN_PKG_PORT);
 }
 
@@ -291,7 +291,7 @@ std::vector<PackageFile> source_files(const PackageSource &source,
 }
 
 std::string package_count(size_t count) {
-  return std::to_string(count) + (count == 1 ? " package" : " packages");
+  return std::to_string(count) + (count == 1 ? " حزمة" : " حزم");
 }
 
 void append_package_source(XMLDocument &doc, XMLElement *list,
@@ -306,7 +306,7 @@ void append_package_source(XMLDocument &doc, XMLElement *list,
 
   if (!files.empty()) {
     const std::string what =
-        package_count(files.size()) + " from " + display_dir(source.root);
+        package_count(files.size()) + " من " + display_dir(source.root);
 
     add_row(doc, list, "button", kPackageAllPrefix + source.key, "تثبيت الكل",
             "إضافة إلى القائمة " + what, "download_all")
@@ -348,9 +348,9 @@ void append_package_source(XMLDocument &doc, XMLElement *list,
     add_label(doc, list, "id_no_pkgs_label", "لا توجد حزم هنا");
   else if (files.size() > count)
     add_label(doc, list, "id_more_pkgs_label",
-              "عرض " + std::to_string(count) + " of " +
+              "عرض " + std::to_string(count) + " من " +
                   std::to_string(files.size()) +
-                  " · Install All queues every one");
+                  " · تثبيت الكل يضيف جميع الحزم إلى القائمة");
 }
 }
 
