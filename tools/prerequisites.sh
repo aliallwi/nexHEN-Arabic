@@ -54,7 +54,7 @@ DEPS_HOST="${DEPS_HOST:-https://github.com}"
 PTRACE_REPO="${PTRACE_REPO:-$DEPS_HOST/ps-payload-dev/lib-ptrace.git}"
 KSTUFF_REPO="${KSTUFF_REPO:-$DEPS_HOST/ps-payload-dev/ps4-kstuff.git}"
 NINES_REPO="${NINES_REPO:-$DEPS_HOST/ps-payload-dev/NineS.git}"
-ELFLDR_REPO="${ELFLDR_REPO:-$DEPS_HOST/ps-payload-dev/elfldr.git}"
+ELFLDR_REPO="${ELFLDR_REPO:-$DEPS_HOST/ps-payload-dev/elfldr-nxg.git}"
 JSON_URL="https://github.com/nlohmann/json/releases/download/v3.11.3/json.hpp"
 JSON_SHA256="9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6"
 TINYXML2_REPO="https://github.com/leethomason/tinyxml2.git"
@@ -551,7 +551,7 @@ require_assets() {
 }
 
 prerequisites_ps4() {
-    build_elfldr ps4 build/ps4/elfldr-ps4.bin:elfldr-ps4.bin build/ps4/elfldr-ps4.elf:elfldr-ps4.elf &&
+    build_elfldr ps4 build/ps4/elfldr_nxg-ps4.bin:elfldr-ps4.bin build/ps4/elfldr_nxg-ps4.elf:elfldr-ps4.elf &&
         build_service binldr "$BINLDR_REPO" Makefile.ps4 build/binldr.elf "" arg &&
         build_services ps4 &&
         require_assets elfldr-ps4.bin elfldr-ps4.elf binldr.elf ftpsrv.elf klogsrv.elf websrv.elf shsrv.elf \
@@ -559,7 +559,7 @@ prerequisites_ps4() {
 }
 
 prerequisites_ps5() {
-    build_elfldr ps5 build/ps5/elfldr-ps5.elf:elfldr-ps5.elf &&
+    build_elfldr ps5 build/ps5/elfldr_nxg-ps5.elf:elfldr-ps5.elf &&
         build_services ps5 &&
         FORCE=0 fetch_release "$KSTUFF_NG_REPO" kstuff.elf "$ASSET_DIR/kstuff-ng.elf" &&
         require_assets elfldr-ps5.elf ftpsrv.elf klogsrv.elf websrv.elf shsrv.elf rpcsrv.elf gdbsrv.elf \
