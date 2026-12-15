@@ -94,7 +94,7 @@ bool plugin_files(std::vector<PluginFile> &files) {
                                    : "تحميل في اللعبة الحالية";
 
     if (!plugin_allows(binding, running))
-      second_title += " · only for " + plugin_titles(binding);
+      second_title += " · فقط لـ " + plugin_titles(binding);
 
     for (auto title = auto_titles.begin(); title != auto_titles.end();) {
       if (*title == kPluginEveryTitle) {
@@ -171,7 +171,7 @@ void append_autoload_titles(XMLDocument &doc, XMLElement *list) {
 
     if (set)
       detail += (detail.empty() ? "" : " · ") + std::to_string(set) +
-                (set == 1 ? " plugin" : " plugins");
+                (set == 1 ? " إضافة" : " إضافات");
 
     const std::string key = folded_title(scope, false);
     XMLElement *row = add_row(doc, list, "link", "id_plugin_rule_" + key, scope,
@@ -187,7 +187,7 @@ void append_autoload_titles(XMLDocument &doc, XMLElement *list) {
     std::string detail = title.name;
 
     if (title.id == open)
-      detail += detail.empty() ? "فتح الآن" : " · open now";
+      detail += detail.empty() ? "فتح الآن" : " · مفتوح الآن";
 
     add_title(title.id, detail);
   }
@@ -232,7 +232,7 @@ void append_title_plugins(XMLDocument &doc, XMLElement *list,
   if (!count)
     add_label(doc, list, "id_no_plugins_label",
               known ? "لم يتم العثور على إضافات في " + display_dir(PLUGIN_DIR) +
-                          ", /data/plugins or plugins on a drive"
+                          " أو /data/plugins أو مجلد plugins في وحدة التخزين"
                     : std::string("جارٍ تحميل قائمة الإضافات؛ أعد فتح صندوق الأدوات"));
 }
 }
@@ -255,7 +255,7 @@ void append_plugins(XMLDocument &doc, XMLElement *list) {
 
   if (!files.empty()) {
     XMLElement *row =
-        add_row(doc, list, "link", "id_plugin_auto", "Autoload",
+        add_row(doc, list, "link", "id_plugin_auto", "التحميل التلقائي",
                 "اختيار الإضافات لكل لعبة", "autoload");
 
     row->SetAttribute("file",
@@ -291,7 +291,7 @@ void append_plugins(XMLDocument &doc, XMLElement *list) {
   if (files.empty())
     add_label(doc, list, "id_no_plugins_label",
               known ? "لم يتم العثور على إضافات في " + display_dir(PLUGIN_DIR) +
-                          ", /data/plugins or plugins on a drive"
+                          " أو /data/plugins أو مجلد plugins في وحدة التخزين"
                     : std::string("جارٍ تحميل قائمة الإضافات؛ أعد فتح صندوق الأدوات"));
 }
 
