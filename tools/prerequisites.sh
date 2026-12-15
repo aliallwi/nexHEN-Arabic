@@ -70,7 +70,7 @@ FTPSRV_REPO="${FTPSRV_REPO:-ps5-payload-dev/ftpsrv}"
 KLOGSRV_REPO="${KLOGSRV_REPO:-ps5-payload-dev/klogsrv}"
 GDBSRV_REPO="${GDBSRV_REPO:-ps5-payload-dev/gdbsrv}"
 WEBSRV_REPO="${WEBSRV_REPO:-ps5-payload-dev/websrv}"
-SHSRV_REPO="${SHSRV_REPO:-ps-payload-dev/shsrv}"
+SHSRV_REPO="${SHSRV_REPO:-ps-payload-dev/shsrv-nxg}"
 RPCSRV_REPO="${RPCSRV_REPO:-ps-payload-dev/rpcsrv}"
 KSTUFF_NG_REPO="EchoStretch/kstuff-ng"
 
@@ -454,7 +454,7 @@ build_services() {
     build_service ftpsrv "$FTPSRV_REPO" "Makefile.$console" "ftpsrv-$console.elf" &&
         build_service klogsrv "$KLOGSRV_REPO" "Makefile.$console" "klogsrv-$console.elf" &&
         build_service websrv "$WEBSRV_REPO" "Makefile.$console" "websrv-$console.elf" "" env &&
-        build_service shsrv "$SHSRV_REPO" "Makefile.$console" "build/$console/shsrv-$console.elf" "${SHSRV_LOCAL_DIR-}" env &&
+        build_service shsrv "$SHSRV_REPO" "Makefile.$console" "build/$console/shsrv_nxg-$console.elf" "${SHSRV_LOCAL_DIR-}" env &&
         build_service rpcsrv "$RPCSRV_REPO" "Makefile.$console" "build/$console/rpcsrv-$console.elf" &&
         build_service gdbsrv "$GDBSRV_REPO" "Makefile.$console" "gdbsrv-$console.elf"
 }
