@@ -17,11 +17,11 @@ along with this program; see the file COPYING. If not, see
 -->
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PKG queue</title>
+<title>قائمة تثبيت الحزم PKG</title>
 <style>
 body{margin:0;padding:40px 20px;background:#15171b;color:#e8eaee;
   font:15px/1.5 system-ui,sans-serif}
@@ -47,34 +47,34 @@ li:first-child{border-top:0}
 .err{color:#ff7a7a}
 .x{border:0;background:0;color:#878d97;padding:2px 6px;font-size:17px}
 .act{font-size:12px;padding:4px 9px;border-radius:6px;flex:none}
-.bar{position:absolute;left:0;bottom:0;height:2px;background:#8b9cff}
+.bar{position:absolute;inset-inline-start:0;bottom:0;height:2px;background:#8b9cff}
 .empty{display:block;padding:26px;text-align:center;color:#878d97}
 .note{font-size:13px;color:#878d97;margin:0 0 14px;overflow-wrap:anywhere}
 .note:empty{display:none}
-#clear{display:block;margin:14px 0 0 auto;border:0;background:0;color:#8b9cff;font-size:13px}
+#clear{display:block;margin:14px auto 0 0;border:0;background:0;color:#8b9cff;font-size:13px}
 #clear[hidden]{display:none}
 </style>
 </head>
 <body>
 <main>
 
-<h1>PKG queue</h1>
+<h1>قائمة تثبيت الحزم PKG</h1>
 
 <div class="row">
-  <input type="text" id="entry" placeholder="URL, or a path on this console"
-    aria-label="Package URL or path on this console" maxlength="1023"
+  <input type="text" id="entry" dir="auto" placeholder="رابط التحميل أو مسار الملف على الجهاز"
+    aria-label="رابط الحزمة أو مسارها على الجهاز" maxlength="1023"
     autocomplete="off" spellcheck="false">
-  <button id="add">Add</button>
+  <button id="add">إضافة</button>
 </div>
 
-<div id="drop" role="button" tabindex="0">Drop a .pkg file, or click to pick one</div>
+<div id="drop" role="button" tabindex="0">اسحب ملف PKG هنا أو اضغط لاختياره</div>
 <input type="file" id="file" accept=".pkg" multiple hidden>
 
-<label class="opt"><input type="checkbox" id="del"> Delete uploaded .pkg after install (the console may still need it to resume)</label>
+<label class="opt"><input type="checkbox" id="del"> حذف ملف PKG المرفوع بعد التثبيت (قد يحتاجه الجهاز لاستئناف التثبيت)</label>
 
 <p id="result" class="note" role="status"></p>
-<ul id="list" aria-label="Package queue"><li class="empty">Loading queue…</li></ul>
-<button id="clear" hidden>Clear finished</button>
+<ul id="list" aria-label="قائمة الحزم"><li class="empty">جارٍ تحميل القائمة…</li></ul>
+<button id="clear" hidden>مسح العمليات المنتهية</button>
 
 </main>
 <script>
@@ -96,18 +96,18 @@ async function call(path, body) {
   const response = await fetch(path, body === undefined
     ? { cache: 'no-store' } : { method: 'POST', body, cache: 'no-store' });
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'Request failed');
+  if (!response.ok) throw new Error(data.error || 'فشل الطلب');
   return data;
 }
 
 function subtitle(item) {
   if (item.state === 'uploading')
-    return 'Uploading ' + size(item.sent) + ' / ' + size(item.size);
-  if (item.state === 'installing') return 'Installing ' + (Number(item.pct) || 0).toFixed(0) + '%';
-  if (item.state === 'paused') return item.msg || 'Paused';
-  if (item.state === 'error') return item.msg || 'Failed';
-  if (item.state === 'done') return item.msg || 'Installed';
-  return 'Waiting';
+    return 'جارٍ الرفع ' + size(item.sent) + ' / ' + size(item.size);
+  if (item.state === 'installing') return 'جارٍ التثبيت ' + (Number(item.pct) || 0).toFixed(0) + '%';
+  if (item.state === 'paused') return item.msg || 'متوقف مؤقتاً';
+  if (item.state === 'error') return item.msg || 'فشل';
+  if (item.state === 'done') return item.msg || 'تم التثبيت';
+  return 'قيد الانتظار';
 }
 
 function percent(item) {
@@ -119,10 +119,10 @@ function percent(item) {
 
 function actions(item) {
   const list = [];
-  if (item.state === 'installing' || item.state === 'waiting') list.push(['pause', 'Pause']);
-  if (item.state === 'paused') list.push(['resume', 'Resume']);
-  if (item.state === 'error') list.push(['retry', 'Retry']);
-  if (item.state !== 'done') list.push(['cancel', 'Stop']);
+  if (item.state === 'installing' || item.state === 'waiting') list.push(['pause', 'إيقاف مؤقت']);
+  if (item.state === 'paused') list.push(['resume', 'استئناف']);
+  if (item.state === 'error') list.push(['retry', 'إعادة المحاولة']);
+  if (item.state !== 'done') list.push(['cancel', 'إلغاء']);
   return list;
 }
 
@@ -134,9 +134,11 @@ function draw(data) {
     const row = document.createElement('li');
     const name = document.createElement('span');
     name.className = 'name';
+    name.dir = 'auto';
     name.textContent = item.label || item.target;
     name.title = item.target || '';
     const sub = document.createElement('span');
+    sub.dir = 'rtl';
     sub.className = item.state === 'error' ? 'sub err' : 'sub';
     sub.textContent = subtitle(item);
     sub.title = item.msg || '';
@@ -153,7 +155,7 @@ function draw(data) {
     const remove = document.createElement('button');
     remove.className = 'x';
     remove.textContent = '×';
-    remove.title = 'Remove from the queue';
+    remove.title = 'إزالة من القائمة';
     remove.dataset.act = 'remove';
     remove.dataset.id = item.id;
     const bar = document.createElement('span');
@@ -165,7 +167,7 @@ function draw(data) {
   if (!items.length) {
     const empty = document.createElement('li');
     empty.className = 'empty';
-    empty.textContent = 'Nothing queued.';
+    empty.textContent = 'لا توجد حزم في القائمة.';
     rows.append(empty);
   }
   $('#list').replaceChildren(rows);
@@ -189,10 +191,10 @@ function uploadOne(file) {
       let data = {};
       try { data = JSON.parse(request.responseText); } catch (error) {}
       if (request.status < 300 && data.items) draw(data);
-      resolve(request.status < 300 ? '' : data.error || 'Upload rejected');
+      resolve(request.status < 300 ? '' : data.error || 'تم رفض الرفع');
     };
     request.onerror = request.onabort = () =>
-      resolve('the connection closed before the console answered');
+      resolve('انقطع الاتصال قبل استجابة الجهاز');
     request.send(file);
   });
 }
@@ -200,9 +202,9 @@ function uploadOne(file) {
 let uploading = false;
 
 async function upload(files) {
-  if (uploading) return say('An upload is already running; wait for it to finish.', true);
+  if (uploading) return say('هناك عملية رفع جارية؛ انتظر حتى تنتهي.', true);
   const packages = [...files].filter(file => /\.pkg$/i.test(file.name));
-  if (!packages.length) return say('Only .pkg files can be installed.', true);
+  if (!packages.length) return say('يمكن تثبيت ملفات PKG فقط.', true);
   uploading = true;
   $('#drop').classList.add('busy');
   say('');
