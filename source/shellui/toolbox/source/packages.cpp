@@ -158,22 +158,22 @@ std::string package_status_text(const QueueEntry &entry) {
   std::string percent = std::to_string(entry.percent) + "%";
 
   if (entry.state == "installing")
-    return "Installing " + percent;
+    return "جارٍ التثبيت " + percent;
 
   if (entry.state == "uploading")
-    return "Uploading " + percent;
+    return "جارٍ الرفع " + percent;
 
   if (entry.state == "waiting")
-    return "Queued for install";
+    return "في انتظار التثبيت";
 
   if (entry.state == "paused")
-    return entry.message.empty() ? "Paused" : entry.message;
+    return entry.message.empty() ? "متوقف مؤقتاً" : entry.message;
 
   if (entry.state == "done")
-    return entry.message.empty() ? "Installed" : entry.message;
+    return entry.message.empty() ? "تم التثبيت" : entry.message;
 
   if (entry.state == "error")
-    return entry.message.empty() ? "Install failed · press to retry"
+    return entry.message.empty() ? "فشل التثبيت · اضغط لإعادة المحاولة"
                                  : entry.message;
 
   return "";
@@ -238,7 +238,7 @@ std::string package_summary(const PackageFile &file) {
 std::string package_upload_hint() {
   std::string address = console_ip_address();
 
-  return "Upload or add a link from a browser at http://" +
+  return "ارفع ملفاً أو أضف رابطاً من المتصفح عبر http://" +
          (address.empty() ? std::string("this console") : address) + ":" +
          std::to_string(NEXHEN_PKG_PORT);
 }
@@ -268,7 +268,7 @@ std::vector<PackageSource> package_sources() {
       const std::string name = family + std::to_string(index);
 
       sources.push_back({name,
-                         (*family == 'u' ? "USB " : "Extended Storage ") +
+                         (*family == 'u' ? "USB " : "التخزين الموسع ") +
                              std::to_string(index),
                          "/mnt/" + name, *family == 'u' ? "usb" : "drive"});
     }
@@ -308,9 +308,9 @@ void append_package_source(XMLDocument &doc, XMLElement *list,
     const std::string what =
         package_count(files.size()) + " from " + display_dir(source.root);
 
-    add_row(doc, list, "button", kPackageAllPrefix + source.key, "Install All",
-            "Queues " + what, "download_all")
-        ->SetAttribute("confirm", ("Queue " + what + "?").c_str());
+    add_row(doc, list, "button", kPackageAllPrefix + source.key, "تثبيت الكل",
+            "إضافة إلى القائمة " + what, "download_all")
+        ->SetAttribute("confirm", ("إضافة إلى القائمة " + what + "?").c_str());
     list->LastChildElement()->SetAttribute("confirm_phrase", kConfirmPhrase);
   }
 
@@ -345,10 +345,10 @@ void append_package_source(XMLDocument &doc, XMLElement *list,
   }
 
   if (!count)
-    add_label(doc, list, "id_no_pkgs_label", "No packages here");
+    add_label(doc, list, "id_no_pkgs_label", "لا توجد حزم هنا");
   else if (files.size() > count)
     add_label(doc, list, "id_more_pkgs_label",
-              "Showing " + std::to_string(count) + " of " +
+              "عرض " + std::to_string(count) + " of " +
                   std::to_string(files.size()) +
                   " · Install All queues every one");
 }
@@ -380,7 +380,7 @@ void append_packages(XMLDocument &doc, XMLElement *list) {
   }
 
   if (!count)
-    add_label(doc, list, "id_no_pkgs_label", "No packages found on any drive");
+    add_label(doc, list, "id_no_pkgs_label", "لم يتم العثور على حزم في وحدات التخزين");
 
   add_label(doc, list, "id_pkg_upload_hint", package_upload_hint());
 }
@@ -420,13 +420,13 @@ void append_queue(XMLDocument &doc, XMLElement *list) {
   }
 
   if (!count) {
-    add_label(doc, list, "id_no_queue_label", "No packages queued");
+    add_label(doc, list, "id_no_queue_label", "لا توجد حزم في القائمة");
     return;
   }
 
-  add_row(doc, list, "button", "id_clear_pkg_queue", "Clear Queue",
-          "Removes every entry; one that is installing is cancelled", "trash")
-      ->SetAttribute("confirm", "Remove every entry from the queue?");
+  add_row(doc, list, "button", "id_clear_pkg_queue", "مسح القائمة",
+          "إزالة جميع العناصر وإلغاء التثبيت الجاري", "trash")
+      ->SetAttribute("confirm", "هل تريد إزالة جميع العناصر من القائمة؟");
   list->LastChildElement()->SetAttribute("confirm_phrase", kConfirmPhrase);
 }
 
