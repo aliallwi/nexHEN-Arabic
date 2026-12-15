@@ -144,8 +144,8 @@ void append_cheats(XMLDocument &doc, XMLElement *list) {
 
   if (!count && running)
     add_label(doc, list, "id_cheats_empty",
-              "No cheats cached for this game. Use Download Cheats below to "
-              "fetch them.",
+              "لا توجد رموز غش محفوظة لهذه اللعبة. استخدم خيار تنزيل رموز الغش أدناه "
+              "لجلبها.",
               true);
 
 #ifdef __PROSPERO__
@@ -171,8 +171,8 @@ bool step_cheat_tab(int direction) {
 std::string cheat_page_title() {
   std::string tid = running_title_id();
 
-  return tid.empty() ? std::string(NAME_SYM " Cheats")
-                     : NAME_SYM " Cheats - " + tid;
+  return tid.empty() ? std::string(NAME_SYM " رموز الغش")
+                     : NAME_SYM " رموز الغش - " + tid;
 }
 
 #ifdef __ORBIS__
